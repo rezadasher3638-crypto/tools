@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 h1{font:700 clamp(30px,6vw,48px)/1.1 "Space Grotesk",system-ui,sans-serif;margin:24px 0 6px;letter-spacing:-.02em}
 .sub{color:var(--muted);margin:0 0 22px}
-.ad{min-height:90px;max-width:100%;overflow:hidden;border:1px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin:18px 0}
+.ad{min-height:50px;max-width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin:18px 0}
 
 textarea{width:100%;min-height:230px;padding:16px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;resize:vertical}
 textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:transparent}
@@ -40,8 +40,8 @@ footer{margin-top:40px;color:var(--muted);font-size:14px}
   <h1>Word Counter</h1>
   <p class="sub">Paste or type your text. Counts update as you type.</p>
 
-  <!-- ADSTERRA: paste your 728x90 / 320x50 banner code inside this div, replacing the text -->
-  <div class="ad" id="ad-top">Ad slot (top)</div>
+  <!-- ADSTERRA: top banner (728x90 on wide screens, 320x50 on phones), loaded by the script at the end of the page -->
+  <div class="ad" id="ad-top"></div>
 
   <textarea id="t" placeholder="Start typing or paste your text here..." aria-label="Your text"></textarea>
 
@@ -65,8 +65,8 @@ footer{margin-top:40px;color:var(--muted);font-size:14px}
     <button id="clear">Clear</button>
   </div>
 
-  <!-- ADSTERRA: paste your 300x250 banner (or Native Banner) code inside this div -->
-  <div class="ad" id="ad-mid">Ad slot (middle)</div>
+  <!-- ADSTERRA: middle banner 300x250, loaded by the script at the end of the page -->
+  <div class="ad" id="ad-mid"></div>
 
   <article>
     <h2>How the count works</h2>
@@ -75,8 +75,8 @@ footer{margin-top:40px;color:var(--muted);font-size:14px}
     <p>X posts: 280 characters. Meta descriptions: about 155 characters. Essays and assignments often ask for a set word count, so check it here before you submit.</p>
   </article>
 
-  <!-- ADSTERRA: paste your 728x90 / 320x50 banner code inside this div -->
-  <div class="ad" id="ad-bottom">Ad slot (bottom)</div>
+  <!-- ADSTERRA: bottom banner (728x90 on wide screens, 320x50 on phones), loaded by the script at the end of the page -->
+  <div class="ad" id="ad-bottom"></div>
   <footer>Your text stays in your browser. Nothing is uploaded or stored.</footer>
 </div>
 
@@ -108,6 +108,30 @@ $('copy').onclick=async e=>{
   e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy text',1500);
 };
 t.addEventListener('input',update);update();
+</script>
+<script>
+/* Adsterra banners. Each ad runs inside its own iframe so it works on any page. */
+(function(){
+  var KEYS={w728:'d8eac8c0b47952efcc5a6a37c9dead0d',w320:'27b6fbecd570b433001b1ea477b3c49b',w300:'244f929ba927cbad049f1f2338095737'};
+  function load(id,key,w,h){
+    var box=document.getElementById(id);
+    if(!box)return;
+    box.textContent='';
+    box.style.minHeight=h+'px';
+    var f=document.createElement('iframe');
+    f.width=w;f.height=h;f.title='Advertisement';
+    f.setAttribute('scrolling','no');
+    f.style.cssText='border:0;max-width:100%;display:block';
+    f.srcdoc='<!doctype html><html><body style="margin:0;overflow:hidden">'
+      +'<scr'+'ipt>atOptions={"key":"'+key+'","format":"iframe","height":'+h+',"width":'+w+',"params":{}};</scr'+'ipt>'
+      +'<scr'+'ipt data-cfasync="false" src="https://bauval.org/22/'+key+'"></scr'+'ipt></body></html>';
+    box.appendChild(f);
+  }
+  var wide=window.innerWidth>=780;
+  load('ad-top',  wide?KEYS.w728:KEYS.w320, wide?728:320, wide?90:50);
+  load('ad-mid',  KEYS.w300, 300, 250);
+  load('ad-bottom',wide?KEYS.w728:KEYS.w320, wide?728:320, wide?90:50);
+})();
 </script>
 </body>
 </html>

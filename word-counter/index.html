@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Word Counter & Case Converter</title>
+<meta name="description" content="Count words, characters, sentences and reading time instantly. Convert text to uppercase, lowercase, title case and more. Free, no sign-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--ink:#14213d;--muted:#5b6b82;--card:#fff;--line:#d3dbe6;--accent:#ffb703;--accent-ink:#3a2a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--ink:#e8eef7;--muted:#9aabc2;--card:#18233a;--line:#2b3a58;--accent:#ffb703;--accent-ink:#2a1d00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font:700 clamp(30px,6vw,48px)/1.1 "Space Grotesk",system-ui,sans-serif;margin:24px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 22px}
+.ad{min-height:90px;max-width:100%;overflow:hidden;border:1px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin:18px 0}
+
+textarea{width:100%;min-height:230px;padding:16px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;resize:vertical}
+textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 30px/1.1 "Space Grotesk",system-ui,sans-serif}
+.stat span{color:var(--muted);font-size:14px}
+.stat.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.stat.main span{color:var(--accent-ink)}
+h2{font:700 22px "Space Grotesk",system-ui,sans-serif;margin:30px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px "Source Sans 3",system-ui,sans-serif;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+article{color:var(--muted);margin-top:36px}
+article h2{color:var(--ink)}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Word Counter</h1>
+  <p class="sub">Paste or type your text. Counts update as you type.</p>
+
+  <!-- ADSTERRA: paste your 728x90 / 320x50 banner code inside this div, replacing the text -->
+  <div class="ad" id="ad-top">Ad slot (top)</div>
+
+  <textarea id="t" placeholder="Start typing or paste your text here..." aria-label="Your text"></textarea>
+
+  <div class="stats">
+    <div class="stat main"><b id="w">0</b><span>Words</span></div>
+    <div class="stat"><b id="c">0</b><span>Characters</span></div>
+    <div class="stat"><b id="cn">0</b><span>Without spaces</span></div>
+    <div class="stat"><b id="s">0</b><span>Sentences</span></div>
+    <div class="stat"><b id="p">0</b><span>Paragraphs</span></div>
+    <div class="stat"><b id="r">0 sec</b><span>Reading time</span></div>
+  </div>
+
+  <h2>Change case</h2>
+  <div class="btns">
+    <button data-m="up">UPPERCASE</button>
+    <button data-m="low">lowercase</button>
+    <button data-m="title">Title Case</button>
+    <button data-m="sent">Sentence case</button>
+    <button data-m="trim">Remove extra spaces</button>
+    <button class="go" id="copy">Copy text</button>
+    <button id="clear">Clear</button>
+  </div>
+
+  <!-- ADSTERRA: paste your 300x250 banner (or Native Banner) code inside this div -->
+  <div class="ad" id="ad-mid">Ad slot (middle)</div>
+
+  <article>
+    <h2>How the count works</h2>
+    <p>Words are groups of characters separated by spaces or line breaks. Reading time assumes 230 words per minute, the average for adults reading silently. Speaking time is usually longer, around 130 words per minute.</p>
+    <h2>Common limits</h2>
+    <p>X posts: 280 characters. Meta descriptions: about 155 characters. Essays and assignments often ask for a set word count, so check it here before you submit.</p>
+  </article>
+
+  <!-- ADSTERRA: paste your 728x90 / 320x50 banner code inside this div -->
+  <div class="ad" id="ad-bottom">Ad slot (bottom)</div>
+  <footer>Your text stays in your browser. Nothing is uploaded or stored.</footer>
+</div>
+
+<script>
+const t=document.getElementById('t');
+const $=id=>document.getElementById(id);
+function update(){
+  const v=t.value, words=v.trim()?v.trim().split(/\s+/).length:0;
+  $('w').textContent=words;
+  $('c').textContent=v.length;
+  $('cn').textContent=v.replace(/\s/g,'').length;
+  $('s').textContent=(v.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[]).filter(x=>x.trim()).length;
+  $('p').textContent=v.split(/\n\s*\n/).filter(x=>x.trim()).length;
+  const sec=Math.round(words/230*60);
+  $('r').textContent=sec<60?sec+' sec':Math.round(sec/60)+' min';
+}
+const small=new Set(['a','an','and','as','at','but','by','for','in','of','on','or','the','to']);
+const modes={
+  up:s=>s.toUpperCase(),
+  low:s=>s.toLowerCase(),
+  title:s=>s.toLowerCase().replace(/\b[\p{L}\p{N}']+/gu,(w,i)=>(i>0&&small.has(w))?w:w[0].toUpperCase()+w.slice(1)),
+  sent:s=>s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
+  trim:s=>s.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').trim()
+};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{t.value=modes[b.dataset.m](t.value);update()});
+$('clear').onclick=()=>{t.value='';update();t.focus()};
+$('copy').onclick=async e=>{
+  try{await navigator.clipboard.writeText(t.value)}catch(_){t.select();document.execCommand('copy')}
+  e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy text',1500);
+};
+t.addEventListener('input',update);update();
+</script>
+</body>
+</html>

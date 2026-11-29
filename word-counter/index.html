@@ -40,8 +40,8 @@ footer{margin-top:40px;color:var(--muted);font-size:14px}
   <h1>Word Counter</h1>
   <p class="sub">Paste or type your text. Counts update as you type.</p>
 
-  <!-- ADSTERRA: top banner (728x90 on wide screens, 320x50 on phones), loaded by the script at the end of the page -->
-  <div class="ad" id="ad-top"></div>
+  <!-- ADSTERRA: top banner (728x90 on wide screens, 320x50 on phones) -->
+  <div class="ad" id="ad-top"><script>(function(){var wide=window.innerWidth>=780;var k=wide?"d8eac8c0b47952efcc5a6a37c9dead0d":"27b6fbecd570b433001b1ea477b3c49b";atOptions={"key":k,"format":"iframe","height":wide?90:50,"width":wide?728:320,"params":{}};document.write('<scr'+'ipt data-cfasync="false" src="https://bauval.org/22/'+k+'"></scr'+'ipt>');})();</script></div>
 
   <textarea id="t" placeholder="Start typing or paste your text here..." aria-label="Your text"></textarea>
 
@@ -65,8 +65,8 @@ footer{margin-top:40px;color:var(--muted);font-size:14px}
     <button id="clear">Clear</button>
   </div>
 
-  <!-- ADSTERRA: middle banner 300x250, loaded by the script at the end of the page -->
-  <div class="ad" id="ad-mid"></div>
+  <!-- ADSTERRA: middle banner 300x250 -->
+  <div class="ad" id="ad-mid"><script>atOptions={"key":"244f929ba927cbad049f1f2338095737","format":"iframe","height":250,"width":300,"params":{}};document.write('<scr'+'ipt data-cfasync="false" src="https://bauval.org/22/244f929ba927cbad049f1f2338095737"></scr'+'ipt>');</script></div>
 
   <article>
     <h2>How the count works</h2>
@@ -75,8 +75,8 @@ footer{margin-top:40px;color:var(--muted);font-size:14px}
     <p>X posts: 280 characters. Meta descriptions: about 155 characters. Essays and assignments often ask for a set word count, so check it here before you submit.</p>
   </article>
 
-  <!-- ADSTERRA: bottom banner (728x90 on wide screens, 320x50 on phones), loaded by the script at the end of the page -->
-  <div class="ad" id="ad-bottom"></div>
+  <!-- ADSTERRA: bottom banner (728x90 on wide screens, 320x50 on phones) -->
+  <div class="ad" id="ad-bottom"><script>(function(){var wide=window.innerWidth>=780;var k=wide?"d8eac8c0b47952efcc5a6a37c9dead0d":"27b6fbecd570b433001b1ea477b3c49b";atOptions={"key":k,"format":"iframe","height":wide?90:50,"width":wide?728:320,"params":{}};document.write('<scr'+'ipt data-cfasync="false" src="https://bauval.org/22/'+k+'"></scr'+'ipt>');})();</script></div>
   <footer>Your text stays in your browser. Nothing is uploaded or stored.</footer>
 </div>
 
@@ -108,30 +108,6 @@ $('copy').onclick=async e=>{
   e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy text',1500);
 };
 t.addEventListener('input',update);update();
-</script>
-<script>
-/* Adsterra banners. Each ad runs inside its own iframe so it works on any page. */
-(function(){
-  var KEYS={w728:'d8eac8c0b47952efcc5a6a37c9dead0d',w320:'27b6fbecd570b433001b1ea477b3c49b',w300:'244f929ba927cbad049f1f2338095737'};
-  function load(id,key,w,h){
-    var box=document.getElementById(id);
-    if(!box)return;
-    box.textContent='';
-    box.style.minHeight=h+'px';
-    var f=document.createElement('iframe');
-    f.width=w;f.height=h;f.title='Advertisement';
-    f.setAttribute('scrolling','no');
-    f.style.cssText='border:0;max-width:100%;display:block';
-    f.srcdoc='<!doctype html><html><body style="margin:0;overflow:hidden">'
-      +'<scr'+'ipt>atOptions={"key":"'+key+'","format":"iframe","height":'+h+',"width":'+w+',"params":{}};</scr'+'ipt>'
-      +'<scr'+'ipt data-cfasync="false" src="https://bauval.org/22/'+key+'"></scr'+'ipt></body></html>';
-    box.appendChild(f);
-  }
-  var wide=window.innerWidth>=780;
-  load('ad-top',  wide?KEYS.w728:KEYS.w320, wide?728:320, wide?90:50);
-  load('ad-mid',  KEYS.w300, 300, 250);
-  load('ad-bottom',wide?KEYS.w728:KEYS.w320, wide?728:320, wide?90:50);
-})();
 </script>
 </body>
 </html>
